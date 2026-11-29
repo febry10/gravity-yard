@@ -1,16 +1,19 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Gravity Yard — the handoff program for this entry.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// What it does, in three short steps:
+//   1. Copies the playable game in game/ and the screenshots in screenshots/
+//      (both sitting beside this file) into the output folder.
+//   2. Asks the vendored make.fun library (vendor/makefun-game.ts) to build the
+//      dossier — a summary of the game tree and its screenshots — and writes it
+//      as dossier.json in that same output folder, for the judge to read.
+//   3. Prints one short line saying how many files were copied and how big the
+//      dossier came out, so a local run shows at a glance that it worked.
+//
+// The output folder is /output inside the grader's container. When run locally,
+// point MAKEFUN_OUTPUT_DIR at a folder of your choice instead:
+//   MAKEFUN_OUTPUT_DIR=out node main.ts
+// (To preview the game itself, serve game/ with any static file server and
+// open its index.html in a desktop browser.)
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -23,6 +26,9 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+// Make sure both destination folders exist before anything is copied, so a
+// missing or half-created output folder can never break the copy below.
+mkdirSync(join(out, 'game'), { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
@@ -39,16 +45,34 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
+  const dossierBytes = buildDossier(out, caps);
   writeFileSync(
     join(out, 'dossier.json'),
-    buildDossier(out, caps),
+    dossierBytes,
   );
+  // One-line summary of what was handed in: files copied plus dossier size.
+  const copied = countFiles(join(out, 'game')) + countFiles(join(out, 'screenshots'));
+  console.log(`main.ts: handed in ${copied} files, dossier.json ${dossierBytes.length} bytes -> ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+/** How many plain files sit under `dir`, counting every subdirectory too. */
+function countFiles(dir: string): number {
+  let total = 0;
+  const stack = [dir];
+  while (stack.length > 0) {
+    const current = stack.pop()!;
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      if (entry.isDirectory()) stack.push(join(current, entry.name));
+      else if (entry.isFile()) total++;
+    }
+  }
+  return total;
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
