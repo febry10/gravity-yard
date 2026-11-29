@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Yard — Physics Sandbox</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-mark">⚙</span>
+    <span class="brand-name">GRAVITY YARD</span>
+    <span class="brand-tag">build it &middot; break it &middot; build it better</span>
+  </div>
+  <div class="top-controls">
+    <label class="ctl">Challenge
+      <select id="levelSelect">
+        <option value="bridge">1 · Bridge the Gap</option>
+        <option value="tower">2 · Knock the Tower</option>
+        <option value="wall">3 · Roll to the Flag</option>
+        <option value="free">4 · Free Sandbox</option>
+      </select>
+    </label>
+    <button id="playBtn" class="btn primary" title="Run / pause the simulation (P)">▶ Play</button>
+    <button id="speedBtn" class="btn" title="Slow motion (S)">1× speed</button>
+    <button id="windBtn" class="btn" title="Toggle wind">🍃 Wind: off</button>
+    <button id="gravBtn" class="btn" title="Toggle gravity (G)">Gravity: on</button>
+    <button id="quakeBtn" class="btn danger" title="Shake the yard">💥 Quake</button>
+    <button id="clearBtn" class="btn" title="Clear player-built parts (R)">Clear</button>
+    <button id="helpBtn" class="btn" title="How to play (H)">?</button>
+  </div>
+</header>
+
+<div id="layout">
+  <aside id="toolbar" aria-label="Build toolbar">
+    <div class="tool-group-title">BUILD</div>
+    <button class="tool" data-tool="beam" title="Beam — drag between two points (1)">
+      <span class="tool-icon beam-icon"></span><span class="tool-name">Beam</span><span class="tool-key">1</span>
+    </button>
+    <button class="tool" data-tool="crate" title="Crate — click to drop (2)">
+      <span class="tool-icon crate-icon"></span><span class="tool-name">Crate</span><span class="tool-key">2</span>
+    </button>
+    <button class="tool" data-tool="ball" title="Ball — click to drop (3)">
+      <span class="tool-icon ball-icon"></span><span class="tool-name">Ball</span><span class="tool-key">3</span>
+    </button>
+    <button class="tool" data-tool="wheel" title="Motor wheel — click to drop, hold SPACE to drive (4)">
+      <span class="tool-icon wheel-icon"></span><span class="tool-name">Wheel</span><span class="tool-key">4</span>
+    </button>
+    <button class="tool" data-tool="rope" title="Rope — drag between two points (5)">
+      <span class="tool-icon rope-icon"></span><span class="tool-name">Rope</span><span class="tool-key">5</span>
+    </button>
+    <button class="tool" data-tool="spring" title="Spring — drag between two points (6)">
+      <span class="tool-icon spring-icon"></span><span class="tool-name">Spring</span><span class="tool-key">6</span>
+    </button>
+    <button class="tool" data-tool="tnt" title="Powder keg — click to drop, press D to detonate (7)">
+      <span class="tool-icon tnt-icon"></span><span class="tool-name">Powder Keg</span><span class="tool-key">7</span>
+    </button>
+    <button class="tool" data-tool="fan" title="Fan — click to place, blows loose parts (8)">
+      <span class="tool-icon fan-icon"></span><span class="tool-name">Fan</span><span class="tool-key">8</span>
+    </button>
+    <div class="tool-group-title">EDIT</div>
+    <button class="tool" data-tool="grab" title="Grab — drag any loose part (9)">
+      <span class="tool-icon grab-icon"></span><span class="tool-name">Grab</span><span class="tool-key">9</span>
+    </button>
+    <button class="tool" data-tool="delete" title="Delete — click a part to remove it (0)">
+      <span class="tool-icon delete-icon"></span><span class="tool-name">Delete</span><span class="tool-key">0</span>
+    </button>
+    <div id="toolHint" class="tool-hint">Pick a tool, then drag or click on the yard.</div>
+    <div id="partBudget" class="part-budget">Parts: 0 / 120</div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="game" width="1280" height="760"></canvas>
+    <div id="goalBanner">
+      <span id="goalText">Build a bridge so the red ball can roll to the golden flag.</span>
+      <span id="goalState"></span>
+    </div>
+    <div id="hud">
+      <span id="hudParts">Parts 0</span>
+      <span id="hudScore">Score 0</span>
+      <span id="hudState">⏸ Paused — build mode</span>
+      <span id="hudWind">Wind 0</span>
+    </div>
+    <div id="toast" class="hidden"></div>
+    <div id="winOverlay" class="hidden">
+      <div class="win-card">
+        <div class="win-stars" id="winStars">★★★</div>
+        <div class="win-title" id="winTitle">Challenge complete!</div>
+        <div class="win-sub" id="winSub"></div>
+        <button id="winNext" class="btn primary">Next challenge →</button>
+        <button id="winAgain" class="btn">Build it better</button>
+      </div>
+    </div>
+    <div id="helpOverlay" class="hidden">
+      <div class="help-card">
+        <h2>How to play Gravity Yard</h2>
+        <p><b>Build</b> with the toolbar on the left. Beams, ropes and springs are placed by
+        dragging from one point to another; crates, balls, wheels, kegs and fans drop where you click.
+        Parts snap to a 10&nbsp;px grid — hold <b>Shift</b> for free placement.</p>
+        <p><b>Play</b> runs the physics. Beams groan and snap under too much load — brace long spans
+        with triangles. Wheels are motors: hold <b>Space</b> to drive them. Powder kegs explode with
+        <b>D</b>. Fans blow loose parts around.</p>
+        <p><b>Win</b> each challenge: get the red ★ ball to the golden flag, or knock every target
+        crate off its platform. Fewer parts than par earns more stars.</p>
+        <p class="keys">Keys — <b>P</b> play/pause · <b>S</b> slow-mo · <b>G</b> gravity · <b>D</b> detonate ·
+        <b>R</b> reset · <b>1–9</b> tools · <b>0</b> delete · <b>H</b> help</p>
+        <button id="helpClose" class="btn primary">Got it</button>
+      </div>
+    </div>
+    <div id="debug" aria-hidden="true"></div>
+  </main>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

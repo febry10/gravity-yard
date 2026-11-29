@@ -1,0 +1,141 @@
+/* Gravity Yard — yard theme: dusk sky, steel and timber. */
+:root {
+  --bg: #141a26;
+  --panel: #1d2637;
+  --panel-2: #232f47;
+  --line: #33415e;
+  --text: #e8edf7;
+  --muted: #9aa8c2;
+  --accent: #ffb340;
+  --accent-2: #ff5d3a;
+  --good: #58d68d;
+  --danger: #ff5d5d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+#topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #232f47, #1a2233);
+  border-bottom: 2px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.brand-mark { font-size: 26px; line-height: 1; color: var(--accent); }
+.brand-name {
+  font-size: 22px; font-weight: 800; letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: 0 2px 0 rgba(0,0,0,.45);
+}
+.brand-tag { font-size: 12px; color: var(--muted); font-style: italic; }
+.top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ctl { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+select {
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 8px; font-size: 13px; font-weight: 600;
+}
+.btn {
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 7px;
+  padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #241500; }
+.btn.primary:hover { background: #ffc65e; }
+.btn.danger { background: #4a2323; border-color: #7a3535; color: #ffb3b3; }
+.btn.active { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+
+#layout { display: flex; height: calc(100vh - 56px); }
+#toolbar {
+  width: 148px; flex: 0 0 148px;
+  background: var(--panel);
+  border-right: 2px solid var(--line);
+  padding: 10px 8px;
+  display: flex; flex-direction: column; gap: 6px;
+  overflow-y: auto;
+}
+.tool-group-title {
+  font-size: 11px; font-weight: 800; letter-spacing: 2px;
+  color: var(--muted); margin: 4px 2px 2px;
+}
+.tool {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel-2); color: var(--text);
+  border: 2px solid var(--line); border-radius: 8px;
+  padding: 8px 8px; cursor: pointer; text-align: left;
+  font-size: 13px; font-weight: 600;
+}
+.tool:hover { border-color: var(--accent); }
+.tool.selected { border-color: var(--accent); background: #3a2f16; box-shadow: 0 0 0 1px var(--accent); }
+.tool-icon { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 5px; position: relative; }
+.tool-name { flex: 1; }
+.tool-key {
+  font-size: 10px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+}
+.beam-icon { background: repeating-linear-gradient(45deg, #b07a3a 0 5px, #8a5a24 5px 10px); }
+.crate-icon { background: #c98f3d; border: 2px solid #7a4d16; }
+.ball-icon { background: radial-gradient(circle at 35% 30%, #ff8a7a, #d21f1f 70%); border-radius: 50%; }
+.wheel-icon { background: radial-gradient(circle, #2b2f38 0 55%, #111 56%); border: 3px solid #8a93a8; border-radius: 50%; }
+.rope-icon { background: repeating-linear-gradient(90deg, #d8c08a 0 4px, #a98f56 4px 8px); height: 8px; margin: 9px 0; }
+.spring-icon { background: repeating-linear-gradient(90deg, #7fd4ff 0 3px, #2b7fb8 3px 7px); height: 10px; margin: 8px 0; border-radius: 5px; }
+.tnt-icon { background: #c22; border: 2px solid #7a0d0d; }
+.tnt-icon::after { content: "✹"; color: #ffe08a; font-size: 16px; position: absolute; inset: 2px; text-align: center; }
+.fan-icon { background: conic-gradient(#7fd4ff 0 25%, #2b7fb8 0 50%, #7fd4ff 0 75%, #2b7fb8 0); border-radius: 50%; }
+.grab-icon { background: #58d68d; border-radius: 50% 50% 4px 4px; }
+.delete-icon { background: #3a4358; }
+.delete-icon::after { content: "✕"; color: #ff8a8a; font-size: 18px; position: absolute; inset: 1px; text-align: center; }
+.tool-hint { font-size: 11.5px; line-height: 1.45; color: var(--muted); margin-top: 8px; padding: 0 2px; }
+.part-budget { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: auto; padding-top: 8px; }
+
+#stage { flex: 1; position: relative; min-width: 0; background: #0e1420; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#goalBanner {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 28, 46, .88); border: 1px solid var(--line); border-radius: 9px;
+  padding: 8px 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis;
+}
+#goalState { color: var(--accent); margin-left: 8px; font-weight: 800; }
+#hud {
+  position: absolute; left: 10px; bottom: 10px;
+  display: flex; gap: 14px;
+  background: rgba(20, 28, 46, .88); border: 1px solid var(--line); border-radius: 9px;
+  padding: 7px 14px; font-size: 13px; font-weight: 700;
+}
+#hudState { color: var(--accent); }
+#toast {
+  position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+  background: rgba(20, 28, 46, .92); border: 1px solid var(--accent); border-radius: 8px;
+  padding: 8px 16px; font-size: 14px; font-weight: 700; color: #ffe1a8;
+}
+.hidden { display: none !important; }
+#winOverlay, #helpOverlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 12, 22, .62); z-index: 5;
+}
+.win-card, .help-card {
+  background: var(--panel); border: 2px solid var(--accent); border-radius: 14px;
+  padding: 24px 28px; max-width: 520px; text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,.6);
+}
+.win-stars { font-size: 40px; color: var(--accent); letter-spacing: 6px; }
+.win-title { font-size: 24px; font-weight: 800; margin: 6px 0; }
+.win-sub { color: var(--muted); margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
+.win-card .btn { margin: 0 4px; }
+.help-card { text-align: left; }
+.help-card h2 { margin: 0 0 10px; font-size: 20px; }
+.help-card p { font-size: 14px; line-height: 1.55; color: #cdd6e8; }
+.help-card .keys { font-size: 12.5px; color: var(--muted); }
+#debug { position: absolute; left: -9999px; top: 0; font-size: 1px; }
