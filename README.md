@@ -1,3 +1,6 @@
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/febry10/gravity-yard/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/febry10/gravity-yard/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 # Gravity Yard — build it · break it · build it better
 
 A 2D physics sandbox game. Build structures and vehicles from beams, crates,
@@ -46,3 +49,5 @@ rules; `audio.js` synthesised WebAudio effects; `main.js` the loop and UI.
 Built for the make.fun bounty `best-physics-sandbox-game-20261129-0300`.
 `main.ts` copies `game/` + `screenshots/` to `/output` and writes
 `dossier.json` (see the kit starter). MIT licensed.
+
+<sub>Entered on [make.fun](https://make.fun/?ref=xttqesbf&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
